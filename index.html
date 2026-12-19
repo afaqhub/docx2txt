@@ -1381,6 +1381,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   if(f)f.addEventListener('change',function(){if(f.files&&f.files.length)count('docx2txt-file');});
   var d=document.getElementById('dl');
   if(d)d.addEventListener('click',function(){count('docx2txt-download');});
+  ['copyMain','copySel'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){count('docx2txt-copy');});});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-copy1]'))count('docx2txt-copy');});
 })();
 </script>
 <style>
@@ -1396,6 +1398,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <a href="https://hits.sh/afaqhub.github.io/docx2txt/" target="_blank" rel="noopener">الزيارات</a>
     <a href="https://hits.sh/afaqhub.github.io/docx2txt-file/" target="_blank" rel="noopener">اختيار ملف</a>
     <a href="https://hits.sh/afaqhub.github.io/docx2txt-download/" target="_blank" rel="noopener">التنزيل</a>
+    <a href="https://hits.sh/afaqhub.github.io/docx2txt-copy/" target="_blank" rel="noopener">نسخ التلقين</a>
   </div>
   <button id="statsClose" type="button">إغلاق</button>
 </div>
