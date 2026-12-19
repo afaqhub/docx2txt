@@ -1386,7 +1386,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 })();
 </script>
 <style>
-#statsDot{position:fixed;left:24px;bottom:30px;width:16px;height:16px;border-radius:50%;border:0;padding:0;background:currentColor;opacity:.45;cursor:pointer;z-index:9998}
+#statsDot{position:fixed;left:24px;bottom:30px;width:16px;height:16px;border-radius:50%;border:0;padding:0;background:currentColor;opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer;z-index:9998} #statsDot.show{opacity:.45;pointer-events:auto}
 #statsPanel{position:fixed;inset:0;z-index:9999;background:#0a2c33;color:#f4efe3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center} #statsPanel[hidden]{display:none} #statsPanel h2{font-size:34px;margin:0 0 10px;color:#f0d99a}
 #statsPanel a{display:block;width:min(420px,90vw);padding:20px;font-size:24px;font-weight:700;color:#1d2b2b;background:#f0d99a;border-radius:16px;text-decoration:none}
 #statsPanel button{margin-top:14px;padding:14px 44px;font-size:20px;background:none;border:1px solid #b9c4c2;border-radius:14px;color:#f4efe3;cursor:pointer;font-family:inherit}
@@ -1400,12 +1400,59 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <a href="https://hits.sh/afaqhub.github.io/docx2txt-copy/" target="_blank" rel="noopener">نسخ التلقين</a>
   <button id="statsClose" type="button">إغلاق</button>
 </div>
+<style>
+#codePanel{position:fixed;inset:0;z-index:10000;background:#0a2c33;color:#f4efe3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#codePanel[hidden]{display:none}
+#codePanel h2{font-size:32px;margin:0;color:#f0d99a}
+#codeDots{font-size:34px;letter-spacing:14px;min-height:44px;color:#f0d99a}
+#codeMsg{min-height:26px;color:#f2c46d;font-size:17px}
+#codeKeys{display:grid;grid-template-columns:repeat(3,84px);gap:12px}
+#codeKeys button{height:64px;font-size:26px;font-weight:700;border:0;border-radius:16px;background:rgba(240,217,154,.16);color:#f4efe3;cursor:pointer;font-family:inherit}
+#codeKeys button:active{background:#f0d99a;color:#1d2b2b}
+#codeCancel{padding:12px 40px;font-size:19px;background:none;border:1px solid #b9c4c2;border-radius:14px;color:#f4efe3;cursor:pointer;font-family:inherit}
+</style>
+<div id="codePanel" hidden>
+  <h2>الرمز</h2>
+  <div id="codeDots">○○○○</div>
+  <div id="codeMsg"></div>
+  <div id="codeKeys">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+    <button type="button" data-k="del">مسح</button><button type="button" data-k="0">0</button><button type="button" data-k="clr">إفراغ</button>
+  </div>
+  <button id="codeCancel" type="button">إلغاء</button>
+</div>
 <script>
 (function(){
   var n=0,t=null,dot=document.getElementById('statsDot'),panel=document.getElementById('statsPanel');
+  function nearBottom(){
+    var h=document.documentElement;
+    var near=(window.scrollY+window.innerHeight)>=(h.scrollHeight-120);
+    dot.classList.toggle('show',near);
+  }
+  window.addEventListener('scroll',nearBottom,{passive:true});
+  window.addEventListener('resize',nearBottom);
+  nearBottom();
+  var codePanel=document.getElementById('codePanel'),codeDots=document.getElementById('codeDots'),codeMsg=document.getElementById('codeMsg'),code='';
+  function drawCode(){codeDots.textContent='●'.repeat(code.length)+'○'.repeat(4-code.length);}
+  function openCode(){code='';codeMsg.textContent='';drawCode();codePanel.hidden=false;}
+  function closeCode(){codePanel.hidden=true;code='';}
+  document.getElementById('codeKeys').addEventListener('click',function(e){
+    var k=e.target.getAttribute('data-k');if(!k)return;
+    if(k==='del')code=code.slice(0,-1);
+    else if(k==='clr')code='';
+    else if(code.length<4)code+=k;
+    drawCode();
+    if(code.length===4){
+      if(code==='7557'){closeCode();panel.hidden=false;}
+      else{codeMsg.textContent='الرمز غير صحيح';code='';setTimeout(drawCode,350);}
+    }
+  });
+  document.getElementById('codeCancel').addEventListener('click',closeCode);
   dot.addEventListener('click',function(){
     n++;clearTimeout(t);t=setTimeout(function(){n=0},2500);
-    if(n>=5){n=0;var c=prompt('الرمز');if(c==='7557')panel.hidden=false;}
+    if(n>=5){n=0;openCode();}
   });
   document.getElementById('statsClose').addEventListener('click',function(){panel.hidden=true;});
 })();
