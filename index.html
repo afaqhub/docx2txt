@@ -1386,20 +1386,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 })();
 </script>
 <style>
-#statsDot{position:fixed;left:10px;bottom:10px;width:9px;height:9px;border-radius:50%;border:0;padding:0;background:currentColor;opacity:.28;cursor:pointer;z-index:9998}
-#statsPanel{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:#102a33;color:#f4efe3;border:1px solid rgba(240,217,154,.5);border-radius:14px;padding:14px 18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px}
-#statsPanel a{color:#f0d99a;margin:0 8px}
-#statsPanel button{margin-top:8px;background:none;border:0;color:#b9c4c2;cursor:pointer;font:inherit}
+#statsDot{position:fixed;left:24px;bottom:30px;width:16px;height:16px;border-radius:50%;border:0;padding:0;background:currentColor;opacity:.45;cursor:pointer;z-index:9998}
+#statsPanel{position:fixed;inset:0;z-index:9999;background:#0a2c33;color:#f4efe3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center} #statsPanel[hidden]{display:none} #statsPanel h2{font-size:34px;margin:0 0 10px;color:#f0d99a}
+#statsPanel a{display:block;width:min(420px,90vw);padding:20px;font-size:24px;font-weight:700;color:#1d2b2b;background:#f0d99a;border-radius:16px;text-decoration:none}
+#statsPanel button{margin-top:14px;padding:14px 44px;font-size:20px;background:none;border:1px solid #b9c4c2;border-radius:14px;color:#f4efe3;cursor:pointer;font-family:inherit}
 </style>
 <button id="statsDot" type="button" aria-label="."></button>
 <div id="statsPanel" hidden>
-  <div>الإحصائيات</div>
-  <div style="margin-top:6px">
-    <a href="https://hits.sh/afaqhub.github.io/docx2txt/" target="_blank" rel="noopener">الزيارات</a>
-    <a href="https://hits.sh/afaqhub.github.io/docx2txt-file/" target="_blank" rel="noopener">اختيار ملف</a>
-    <a href="https://hits.sh/afaqhub.github.io/docx2txt-download/" target="_blank" rel="noopener">التنزيل</a>
-    <a href="https://hits.sh/afaqhub.github.io/docx2txt-copy/" target="_blank" rel="noopener">نسخ التلقين</a>
-  </div>
+  <h2>الإحصائيات</h2>
+  <a href="https://hits.sh/afaqhub.github.io/docx2txt/" target="_blank" rel="noopener">الزيارات</a>
+  <a href="https://hits.sh/afaqhub.github.io/docx2txt-file/" target="_blank" rel="noopener">اختيار ملف</a>
+  <a href="https://hits.sh/afaqhub.github.io/docx2txt-download/" target="_blank" rel="noopener">التنزيل</a>
+  <a href="https://hits.sh/afaqhub.github.io/docx2txt-copy/" target="_blank" rel="noopener">نسخ التلقين</a>
   <button id="statsClose" type="button">إغلاق</button>
 </div>
 <script>
